@@ -1,0 +1,28 @@
+<%- include("partials/header", { title: mode === "login" ? "Welcome back â€” Socially" : "Create an account â€” Socially" }) %>
+<section class="auth-layout">
+  <div class="auth-copy">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR PEOPLE, YOUR PLACE</span>
+    <h1><%= mode === "login" ? "Good to have you back." : "Make room for more connection." %></h1>
+    <p><%= mode === "login" ? "Pick up right where your community left off." : "Share a little, say hello, and find your people." %></p>
+    <div class="community-note"><div class="mini-avatars"><i>J</i><i>M</i><i>A</i><i>+</i></div><span>Good things happen when we stay in touch.</span></div>
+  </div>
+  <div class="auth-card">
+    <span class="card-kicker"><%= mode === "login" ? "WELCOME BACK" : "JOIN THE COMMUNITY" %></span>
+    <h2><%= mode === "login" ? "Log in to Socially" : "Create your account" %></h2>
+    <p class="muted"><%= mode === "login" ? "Your feed is waiting for you." : "It only takes a moment to get started." %></p>
+    <% if (error) { %><div class="error-message"><%= error %></div><% } %>
+    <form class="stack-form" method="post" action="<%= mode === 'login' ? '/login' : '/register' ?>">
+      <% if (mode === "register") { %>
+        <label>Username<input name="username" minlength="3" maxlength="20" autocomplete="username" placeholder="e.g. alexmorgan" required></label>
+        <label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input type="password" name="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required></label>
+      <% } else { %>
+        <label>Username or email<input name="identity" autocomplete="username" placeholder="Your username or email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" required></label>
+      <% } %>
+      <button class="button button-wide" type="submit"><%= mode === "login" ? "Log in" : "Create account" %><span>â†’</span></button>
+    </form>
+    <p class="auth-switch"><%= mode === "login" ? "New to Socially?" : "Already have an account?" %> <a href="<%= mode === 'login' ? '/register' : '/login' %>"><%= mode === "login" ? "Create an account" : "Log in" %></a></p>
+  </div>
+</section>
+<%- include("partials/footer") %>
