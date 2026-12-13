@@ -1,0 +1,23 @@
+<%- include("partials/header", { title: "Your feed â€” Socially" }) %>
+<section class="feed-layout">
+  <div class="feed-main">
+    <div class="page-intro"><div><span class="eyebrow"><span class="eyebrow-dot"></span> YOUR COMMUNITY</span><h1>Your feed<span class="brand-period">.</span></h1><p>A little update from the people you follow.</p></div><a class="button explore-button" href="#compose">Share something <span>â†—</span></a></div>
+    <form class="composer card" id="compose" action="/posts" method="post">
+      <a class="avatar-link" href="/users/<%= currentUser.username %>"><span class="avatar avatar-fallback"><%= currentUser.username[0].toUpperCase() %></span></a>
+      <div class="composer-fields"><textarea name="body" maxlength="500" rows="2" placeholder="Whatâ€™s on your mind, <%= currentUser.username %>?" required></textarea><div class="composer-bottom"><label class="image-url">ï¼‹ <input name="image_url" type="url" placeholder="Add an image link"></label><span class="char-count">0 / 500</span><button class="button button-small" type="submit">Post <span>â†—</span></button></div></div>
+    </form>
+    <div class="post-feed">
+      <% if (!posts.length) { %><div class="empty-state card"><span class="empty-icon">âœ³</span><h2>Your feed starts here</h2><p>Follow a few people or share your first post to get the conversation going.</p></div><% } %>
+      <% posts.forEach(post => { %><%- include("partials/post", { post }) %><% }) %>
+    </div>
+  </div>
+  <aside class="feed-sidebar">
+    <section class="side-card welcome-card"><span class="eyebrow">A SPACE TO CONNECT</span><h2>Small moments.<br>Good company.</h2><p>Keep up with your people, one post at a time.</p><div class="side-decoration"><i></i><i></i><i></i><span>âœ¦</span></div></section>
+    <section class="side-card suggestions"><div class="side-title"><h3>People to follow</h3><span>âœ³</span></div>
+      <% if (!suggestions.length) { %><p class="muted">Youâ€™re following everyone here. Nice work!</p><% } %>
+      <% suggestions.forEach(person => { %><div class="suggestion-row"><a class="avatar-link" href="/users/<%= person.username %>"><% if (person.avatar_url) { %><img class="avatar avatar-small" src="<%= person.avatar_url %>" alt=""><% } else { %><span class="avatar avatar-small avatar-fallback"><%= person.username[0].toUpperCase() %></span><% } %></a><a class="suggestion-name" href="/users/<%= person.username %>">@<%= person.username %></a><form action="/users/<%= person.username %>/follow" method="post"><button class="follow-mini" type="submit">+</button></form></div><% }) %>
+    </section>
+    <p class="side-footnote">Be kind. Stay curious. Keep in touch.</p>
+  </aside>
+</section>
+<%- include("partials/footer") %>
