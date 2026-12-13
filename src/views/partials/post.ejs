@@ -1,0 +1,24 @@
+<article class="post-card">
+  <div class="post-heading">
+    <a class="avatar-link" href="/users/<%= post.username %>">
+      <% if (post.avatar_url) { %><img class="avatar" src="<%= post.avatar_url %>" alt=""><% } else { %><span class="avatar avatar-fallback"><%= post.username[0].toUpperCase() %></span><% } %>
+    </a>
+    <div class="post-author"><a href="/users/<%= post.username %>">@<%= post.username %></a><time><%= new Date(post.created_at + "Z").toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) %></time></div>
+    <span class="post-menu">Â·Â·Â·</span>
+  </div>
+  <p class="post-body"><%= post.body %></p>
+  <% if (post.image_url) { %><img class="post-image" src="<%= post.image_url %>" alt="Post attachment" loading="lazy"><% } %>
+  <div class="post-stats"><span><%= post.like_count %> <%= post.like_count === 1 ? "like" : "likes" %></span><span><%= post.comment_count %> <%= post.comment_count === 1 ? "comment" : "comments" %></span></div>
+  <div class="post-actions">
+    <% if (currentUser) { %>
+      <form action="/posts/<%= post.id %>/like" method="post"><button class="action-button <%= post.liked ? 'liked' : '' %>" type="submit"><span><%= post.liked ? "â™¥" : "â™¡" %></span> <%= post.liked ? "Liked" : "Like" %></button></form>
+      <button class="action-button comment-focus" type="button"><span>â—Œ</span> Comment</button>
+    <% } else { %><a class="action-button" href="/login">â™¡ Like</a><% } %>
+  </div>
+  <% if (post.comments.length) { %>
+    <div class="comment-list"><% post.comments.forEach(comment => { %><p><a href="/users/<%= comment.username %>">@<%= comment.username %></a> <%= comment.body %></p><% }) %></div>
+  <% } %>
+  <% if (currentUser) { %>
+    <form class="comment-form" action="/posts/<%= post.id %>/comments" method="post"><input name="body" maxlength="300" placeholder="Write a comment..." required><button aria-label="Post comment" type="submit">â†—</button></form>
+  <% } %>
+</article>
