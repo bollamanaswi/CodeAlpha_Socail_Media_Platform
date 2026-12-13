@@ -1,4 +1,4 @@
-<%- include("partials/header", { title: mode === "login" ? "Welcome back â€” Socially" : "Create an account â€” Socially" }) %>
+<%- include("partials/header", { title: mode === "login" ? "Welcome back — Socially" : "Create an account — Socially" }) %>
 <section class="auth-layout">
   <div class="auth-copy">
     <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR PEOPLE, YOUR PLACE</span>
@@ -11,7 +11,7 @@
     <h2><%= mode === "login" ? "Log in to Socially" : "Create your account" %></h2>
     <p class="muted"><%= mode === "login" ? "Your feed is waiting for you." : "It only takes a moment to get started." %></p>
     <% if (error) { %><div class="error-message"><%= error %></div><% } %>
-    <form class="stack-form" method="post" action="<%= mode === 'login' ? '/login' : '/register' ?>">
+    <form class="stack-form" method="post" action="<%= mode === 'login' ? '/login' : '/register' %>">
       <% if (mode === "register") { %>
         <label>Username<input name="username" minlength="3" maxlength="20" autocomplete="username" placeholder="e.g. alexmorgan" required></label>
         <label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
@@ -20,7 +20,7 @@
         <label>Username or email<input name="identity" autocomplete="username" placeholder="Your username or email" required></label>
         <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" required></label>
       <% } %>
-      <button class="button button-wide" type="submit"><%= mode === "login" ? "Log in" : "Create account" %><span>â†’</span></button>
+      <button class="button button-wide" type="submit"><%= mode === "login" ? "Log in" : "Create account" %><span>→</span></button>
     </form>
     <p class="auth-switch"><%= mode === "login" ? "New to Socially?" : "Already have an account?" %> <a href="<%= mode === 'login' ? '/register' : '/login' %>"><%= mode === "login" ? "Create an account" : "Log in" %></a></p>
   </div>
