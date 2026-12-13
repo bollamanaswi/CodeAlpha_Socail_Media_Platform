@@ -1,0 +1,13 @@
+<%- include("partials/header", { title: "@" + profile.username + " â€” Socially" }) %>
+<section class="profile-layout">
+  <div class="profile-cover"></div>
+  <div class="profile-summary card">
+    <div class="profile-avatar-wrap"><% if (profile.avatar_url) { %><img class="avatar avatar-profile" src="<%= profile.avatar_url %>" alt=""><% } else { %><span class="avatar avatar-profile avatar-fallback"><%= profile.username[0].toUpperCase() %></span><% } %></div>
+    <% if (currentUser && currentUser.id === profile.id) { %><a class="button button-small edit-profile" href="/settings">Edit profile <span>â†—</span></a><% } else if (currentUser) { %><form class="edit-profile" action="/users/<%= profile.username %>/follow" method="post"><button class="button button-small <%= profile.isFollowing ? 'button-outline' : '' %>" type="submit"><%= profile.isFollowing ? "Following" : "Follow" %> <span><%= profile.isFollowing ? "âœ“" : "+" %></span></button></form><% } %>
+    <div class="profile-name"><h1><%= profile.username %></h1><span class="handle">@<%= profile.username %></span></div>
+    <p class="profile-bio"><%= profile.bio || "Finding good things to share." %></p>
+    <div class="profile-counts"><span><strong><%= posts.length %></strong> posts</span><span><strong><%= profile.followers %></strong> followers</span><span><strong><%= profile.following %></strong> following</span></div>
+  </div>
+  <div class="profile-posts"><div class="section-heading"><h2>Posts</h2><span><%= posts.length %> shared moments</span></div><% if (!posts.length) { %><div class="empty-state card"><h2>No posts yet</h2><p>When <%= profile.username %> shares a moment, itâ€™ll show up here.</p></div><% } %><% posts.forEach(post => { %><%- include("partials/post", { post }) %><% }) %></div>
+</section>
+<%- include("partials/footer") %>
